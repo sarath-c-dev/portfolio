@@ -1,53 +1,51 @@
-<header>
-  <div class="logo">
-    <h1>Sarath Chandran</h1>
-    <!-- <p>Full Stack Developer</p> -->
-  </div>
-    <nav>
-      
-     
-        <ul>
-          <li><a (click)="aboutme()" >ABOUT ME</a></li>
-          <li><a  (click)="resume()">RESUME</a></li>
-          <li><a  >PROJECTS</a></li>
-          <li><a  (click)="contact()">CONTACT</a></li>
-        </ul>
-    </nav>
+<div class="page projects-page">
+  <header class="projects-header animate-fade-up">
+    <h1 class="section-title">Projects</h1>
+    <p class="subtitle">Work from Orange Office Technologies and personal builds.</p>
+    <div class="filter-tabs" role="tablist">
+      @for (f of filters; track f.id) {
+        <button
+          type="button"
+          role="tab"
+          class="filter-tab"
+          [class.active]="activeFilter() === f.id"
+          (click)="setFilter(f.id)"
+        >
+          {{ f.label }}
+        </button>
+      }
+    </div>
   </header>
 
-  <section id="projects">
-    <h2>Projects</h2>
-    <div class="project-container">
-      <div class="project-card">
-        <img src="india-2575354_1280.jpg" alt="Fitness App">
-        <div class="project-info">
-          <h3>Trainiac</h3>
-          <p>Provide Assistance for Online Fitness Trainers</p>
-          <ul>
-            <li>Manage client workouts and offer guidance via video calls.</li>
-            <li>Integration with Razorpay and Google Recaptcha.</li>
-            <li>Built using Angular, JavaScript, MongoDB, and more.</li>
-          </ul>
-           <a href="https://trainiac-frontend.vercel.app"><button class="view-site"> View Site </button></a>
+  <div class="project-grid">
+    @for (project of filteredProjects(); track project.id) {
+      <article class="project-card card animate-fade-up">
+        <div class="project-image">
+          <img [src]="project.image" [alt]="project.name" loading="lazy" />
+          <span class="badge" [class.badge-pro]="project.category === 'professional'">
+            {{ project.category === 'professional' ? 'Professional' : 'Personal' }}
+          </span>
         </div>
-      </div>
-
-      <div class="project-card">
-        <img src="ecommerce-4849055_1280.jpg" alt="Ecommerce App">
-        <div class="project-info">
-          <h3>Vrna</h3>
-          <p>Ecommerce platform</p>
-          <ul>
-            <li>Clothing shopping website for men and women.</li>
-            <li>Features real-time orders and analytics.</li>
-            <li>Built with JavaScript, MongoDB, Node.js, and Express.</li>
+        <div class="project-body">
+          <h3>{{ project.name }}</h3>
+          <p class="tagline">{{ project.tagline }}</p>
+          <ul class="highlights">
+            @for (point of project.highlights; track point) {
+              <li>{{ point }}</li>
+            }
           </ul>
-          <a href="https://ecommerce.vrna-ecom.store/user/login"><button class="view-site">  View Site </button></a>
+          <div class="tech-row">
+            @for (t of project.tech; track t) {
+              <span class="chip">{{ t }}</span>
+            }
+          </div>
+          @if (project.url) {
+            <a [href]="project.url" target="_blank" rel="noopener noreferrer" class="btn btn-primary project-link">
+              View site
+            </a>
+          }
         </div>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <p>&copy; 2024 Sarath Chandran. All rights reserved.</p>
-  </footer>
+      </article>
+    }
+  </div>
+</div>

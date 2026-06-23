@@ -1,0 +1,46 @@
+<header class="site-header">
+  <div class="header-inner">
+    <a routerLink="/aboutme" class="logo" (click)="closeMenu()">
+      <span class="logo-name">{{ profile.name }}</span>
+      <span class="logo-title">{{ profile.title }}</span>
+    </a>
+
+    <button
+      type="button"
+      class="menu-toggle"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="menuOpen"
+      aria-label="Toggle navigation"
+    >
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+
+    <nav class="nav" [class.open]="menuOpen">
+      @for (link of navLinks; track link.path) {
+        <a
+          [routerLink]="link.path"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: link.path === '/aboutme' }"
+          (click)="closeMenu()"
+        >
+          {{ link.label }}
+        </a>
+      }
+    </nav>
+
+    <button
+      type="button"
+      class="theme-toggle"
+      (click)="toggleTheme()"
+      [attr.aria-label]="theme.current === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+    >
+      @if (theme.current === 'dark') {
+        <span aria-hidden="true">&#9728;</span>
+      } @else {
+        <span aria-hidden="true">&#9790;</span>
+      }
+    </button>
+  </div>
+</header>

@@ -1,64 +1,67 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-
 import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
-import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { CONTACT_PORT } from '../../core/contact/contact.models';
+import { finalize } from 'rxjs';
 
 @Component({
   selector: 'app-contact',
   standalone: true,
-  imports: [ReactiveFormsModule,CommonModule],
+  imports: [ReactiveFormsModule, CommonModule],
   templateUrl: './contact.component.html',
-  styleUrl: './contact.component.css'
+  styleUrl: './contact.component.css',
 })
 export class ContactComponent {
-  contactForm: FormGroup;
-  private apiUrl = 'https://portfoliobackend-bahf.onrender.com/send-email'; 
-  
-  // http://localhost:3000/send-email
-  constructor(private http:HttpClient,private fb: FormBuilder,private route:Router) {
-    this.contactForm = this.fb.group({
-      firstname: ['', Validators.required],
-      lastname: ['', Validators.required],
-      email: ['', [Validators.required, Validators.email]],
-      subject: ['', Validators.required],
-      message: ['', Validators.required],
-    });
-  }
+  private readonly fb = inject(FormBuilder);
+  private readonly contactPort = inject(CONTACT_PORT);
 
-  onSubmit() {
-    if (this.contactForm.valid) {
-      this.sendContactForm(this.contactForm.value).subscribe(
-        (response:any )=> {
-          this.contactForm.reset();
-          console.log('Email sent successfully!', response);
-          this.aboutme()
-        },
-        (error:any) => {
-          this.contactForm.reset();
-          console.error('Error sending email:', error);
-          this.aboutme()
-        }
-      );
+  contactForm: FormGroup = this.fb.group({
+    firstname: ['', Validators.required],
+    lastname: ['', Validators.required],
+    email: ['', [Validators.required, Validators.email]],
+    subject: ['', Validators.required],
+    message: ['', [Validators.required, Validators.minLength(10)]],
+  });
+
+  submitting = false;
+  status: 'idle' | 'success' | 'error' = 'idle';
+  statusMessage = '';
+
+  onSubmit(): void {
+    if (this.contactForm.invalid || this.submitting) {
+      this.contactForm.markAllAsTouched();
+      return;
     }
+
+    const v = this.contactForm.value;
+    this.submitting = true;
+    this.status = 'idle';
+
+    this.contactPort
+      .send({
+        firstName: v.firstname,
+        lastName: v.lastname,
+        email: v.email,
+        subject: v.subject,
+        message: v.message,
+      })
+      .pipe(finalize(() => (this.submitting = false)))
+      .subscribe({
+        next: () => {
+          this.status = 'success';
+          this.statusMessage = 'Thanks! Your message was sent successfully.';
+          this.contactForm.reset();
+        },
+        error: (err: Error) => {
+          this.status = 'error';
+          this.statusMessage =
+            err?.message ?? 'Something went wrong. Please try again or email me directly.';
+        },
+      });
   }
 
-
-
-
-  sendContactForm(formData: any): Observable<any> {
-   return this.http.post<any>(this.apiUrl, formData);
-  }
-
-  aboutme(){
-  this.route.navigate(['/aboutme'])
-  }
-  resume(){
-  this.route.navigate(["/resume"])
-  }
-  project(){
-    this.route.navigate(["/project"])
+  hasError(controlName: string, errorCode: string): boolean {
+    const c = this.contactForm.get(controlName);
+    return !!(c && c.touched && c.hasError(errorCode));
   }
 }

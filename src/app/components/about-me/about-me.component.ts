@@ -1,24 +1,14 @@
 import { Component } from '@angular/core';
-import { Router } from '@angular/router';
+import { RouterLink } from '@angular/router';
+import { PORTFOLIO } from '../../data/portfolio.data';
 
 @Component({
   selector: 'app-about-me',
   standalone: true,
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './about-me.component.html',
-  styleUrl: './about-me.component.css'
+  styleUrl: './about-me.component.css',
 })
 export class AboutMeComponent {
-constructor(private route:Router){
-
-}
-contact(){
-this.route.navigate(['/contact'])
-}
-resume(){
-this.route.navigate(["/resume"])
-}
-project(){
-  this.route.navigate(["/project"])
-}
+  readonly portfolio = PORTFOLIO;
 }

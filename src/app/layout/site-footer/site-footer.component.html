@@ -1,0 +1,15 @@
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="contact-line">
+      <a [href]="'tel:' + portfolio.profile.phone">{{ portfolio.profile.phone }}</a>
+      <span class="sep">·</span>
+      <a [href]="'mailto:' + portfolio.profile.email">{{ portfolio.profile.email }}</a>
+    </p>
+    <div class="socials">
+      @for (social of portfolio.socials; track social.url) {
+        <a [href]="social.url" target="_blank" rel="noopener noreferrer">{{ social.label }}</a>
+      }
+    </div>
+    <p class="copyright">&copy; {{ year }} {{ portfolio.profile.name }}. All rights reserved.</p>
+  </div>
+</footer>

@@ -1,0 +1,48 @@
+.site-footer {
+  margin-top: auto;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.footer-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-md);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.contact-line {
+  font-size: 0.95rem;
+}
+
+.contact-line a:hover {
+  color: var(--color-primary);
+}
+
+.sep {
+  margin: 0 0.5rem;
+  color: var(--color-text-muted);
+}
+
+.socials {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-md);
+}
+
+.socials a {
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.socials a:hover {
+  text-decoration: underline;
+}
+
+.copyright {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
