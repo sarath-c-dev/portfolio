@@ -1,7 +1,7 @@
 <div class="app-shell">
   <app-site-header />
-  <main class="main-content" [@routeAnimations]="prepareRoute(outlet)">
-    <router-outlet #outlet="outlet" />
+  <main class="main-content" [@routeAnimations]="animationState">
+    <router-outlet />
   </main>
   <app-site-footer />
 </div>

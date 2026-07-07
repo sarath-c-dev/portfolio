@@ -7,7 +7,7 @@ Angular 18 portfolio with SSR, light/dark theme, and frontend-only contact (Emai
 npm install
 npm start
 
-Open http://localhost:4200. Contact uses mock mode by default.
+Open http://localhost:3000. Contact uses mock mode by default.
 
 ## Contact form
 
@@ -36,12 +36,18 @@ Build and run the production SSR server in a container:
 
 ```bash
 docker build -t portfolio .
-docker run -p 8080:4000 portfolio
+docker run -p 3000:3000 portfolio
 ```
 
-Open http://localhost:8080
+Or with Docker Compose:
 
-The container listens on port **4000** internally. Map any host port with `-p HOST:4000`.
+```bash
+docker compose up --build
+```
+
+Open http://localhost:3000
+
+The container listens on port **3000** internally. Map any host port with `-p HOST:3000`.
 
 **EmailJS in Docker:** Keys in `src/environments/environment.ts` are baked in at **build time**. Set valid `serviceId`, `templateId`, and `publicKey` before running `docker build`, or the contact form will not send email in the container.
 

@@ -14,12 +14,12 @@ FROM node:20-alpine AS production
 
 WORKDIR /app
 
-ENV PORT=4000
+ENV PORT=3000
 
 COPY --from=build /app/dist/protfolio-site ./dist/protfolio-site
 
 USER node
 
-EXPOSE 4000
+EXPOSE 3000
 
 CMD ["node", "dist/protfolio-site/server/server.mjs"]
